@@ -37,11 +37,13 @@ export default function Page() {
         return
       }
 
-      await signIn(email, password)
+      // For testing: password is optional
+      await signIn(email, password || undefined)
       navigate("/dashboard", { replace: true })
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Sign in error:", err)
-      setError(err?.message || "An error occurred during sign in")
+      const errorMessage = err instanceof Error ? err.message : "An error occurred during sign in"
+      setError(errorMessage)
     } finally {
       setIsLoading(false)
     }
